@@ -1,38 +1,226 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: #10141e;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.dashboard-layout {
+  display: flex;
   min-height: 100vh;
+  padding: 32px;
+  gap: 36px;
+  box-sizing: border-box;
+}
+
+.sidebar {
+  background-color: #161d2f;
+  width: 96px;
+  min-height: calc(100vh - 64px);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  box-sizing: border-box;
+  position: sticky;
+  top: 32px;
+}
+
+.nav-top {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 75px;
+}
+
+.nav-logo {
+  font-size: 28px;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.menu-item {
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.menu-item.active, .menu-item:hover {
+  opacity: 1;
+}
+
+.nav-profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.search-icon {
+  font-size: 24px;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #ffffff;
+  width: 100%;
+  outline: none;
+  opacity: 0.5;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 300;
+  margin: 0 0 24px 0;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-media {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookmark-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(16, 20, 30, 0.5);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  cursor: pointer;
+  font-size: 14px;
 }
 
-.App-link {
-  color: #61dafb;
+.bookmark-btn.bookmarked {
+  background: #ffffff;
+  color: #10141e;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+}
+
+.dot {
+  font-size: 8px;
+}
+
+.movie-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-layout {
+    flex-direction: column;
+    padding: 24px;
+    gap: 24px;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    flex-direction: row;
+    padding: 16px 24px;
+    position: static;
+  }
+  
+  .nav-top {
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-between;
+    width: 60%;
+  }
+  
+  .nav-menu {
+    flex-direction: row;
+    gap: 32px;
+  }
+  
+  .movies-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout {
+    padding: 16px;
+  }
+  
+  .nav-top {
+    width: 75%;
+  }
+  
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .search-bar input {
+    font-size: 18px;
+  }
+  
+  .section-title {
+    font-size: 20px;
   }
 }
